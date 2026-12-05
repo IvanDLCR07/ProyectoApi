@@ -1,0 +1,2 @@
+Esta peticion no necesita body.
+Usa POST /api/v1/projects/{projectId}/developers/{devId} y configura Body como none.

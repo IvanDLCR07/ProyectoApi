@@ -1,7 +1,11 @@
 package com.example.ProyectoApi.service.Impl;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.stereotype.Service;
 
+import com.example.ProyectoApi.controller.dto.DeveloperRankingDto;
 import com.example.ProyectoApi.persistance.model.Developer;
 import com.example.ProyectoApi.persistance.repository.DeveloperRepository;
 import com.example.ProyectoApi.service.DeveloperService;
@@ -22,6 +26,19 @@ public class DeveloperServiceImpl implements DeveloperService {
     @Override
     public void deleteDeveloper(Long id) {
         developerRepository.deleteById(id);
+    }
+
+    @Override
+    public List<DeveloperRankingDto> getRanking() {
+        return developerRepository.findDeveloperRanking().stream()
+                .map(ranking -> {
+                    DeveloperRankingDto dto = new DeveloperRankingDto();
+                    dto.setDevId(ranking.getDevId());
+                    dto.setDevName(ranking.getDevName());
+                    dto.setProjectCount(ranking.getProjectCount());
+                    return dto;
+                })
+                .collect(Collectors.toList());
     }
 
 }
