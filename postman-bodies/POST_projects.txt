@@ -1,0 +1,13 @@
+{
+  "name": "Proyecto de demostracion",
+  "description": "Proyecto de ejemplo para probar la API.",
+  "startDate": "2025-01-15",
+  "endDate": null,
+  "repositoryUrl": "https://github.com/example/demo-project",
+  "demoUrl": "https://example.com/demo",
+  "picture": "https://example.com/images/demo.png",
+  "status": {
+    "statusId": 2,
+    "statusName": "En desarrollo"
+  }
+}
