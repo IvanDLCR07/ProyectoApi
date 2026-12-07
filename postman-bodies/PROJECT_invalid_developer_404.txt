@@ -1,0 +1,13 @@
+{
+  "name": "Proyecto con programador inexistente",
+  "description": "Debe responder 404 porque el programador no existe.",
+  "status": {
+    "statusId": 2
+  },
+  "developers": [
+    {
+      "id": 999999
+    }
+  ],
+  "technologies": []
+}

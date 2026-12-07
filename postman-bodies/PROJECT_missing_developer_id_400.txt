@@ -1,0 +1,12 @@
+{
+  "name": "Proyecto con programador sin ID",
+  "status": {
+    "statusId": 2
+  },
+  "developers": [
+    {
+      "name": "Programador sin ID"
+    }
+  ],
+  "technologies": []
+}

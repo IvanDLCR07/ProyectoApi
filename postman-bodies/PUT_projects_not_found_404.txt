@@ -1,0 +1,7 @@
+{
+  "name": "Proyecto inexistente",
+  "description": "Usar con PUT /api/v1/projects/999999.",
+  "status": null,
+  "developers": [],
+  "technologies": []
+}

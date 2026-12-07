@@ -1,0 +1,12 @@
+{
+  "name": "Proyecto con tecnologia sin ID",
+  "status": {
+    "statusId": 2
+  },
+  "developers": [],
+  "technologies": [
+    {
+      "techName": "Tecnologia sin ID"
+    }
+  ]
+}

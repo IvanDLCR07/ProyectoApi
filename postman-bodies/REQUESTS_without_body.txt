@@ -1,0 +1,52 @@
+Base URL: http://localhost:8080
+Use Body -> none for every request in this file.
+
+GET /api/v1/projects
+Expected: 200 OK
+
+GET /api/v1/projects/Proyecto
+Expected: 200 OK; returns projects whose name contains "Proyecto".
+
+GET /api/v1/projects/status/2
+Expected: 200 OK when status ID 2 exists.
+
+GET /api/v1/projects/status/999999
+Expected: 404 Not Found.
+
+GET /api/v1/developers/ranking
+Expected: 200 OK; includes developers with zero projects.
+
+POST /api/v1/projects/1/developers/6
+Expected: 200 OK when project 1 and developer 6 exist.
+
+DELETE /api/v1/developers/1
+Expected: 409 Conflict when developer 1 is assigned to a project.
+
+DELETE /api/v1/developers/999999
+Expected: 404 Not Found.
+
+DELETE /api/v1/technologies/1
+Expected: 409 Conflict when technology 1 is assigned to a project.
+
+DELETE /api/v1/technologies/999999
+Expected: 404 Not Found.
+
+DELETE /api/v1/projects/1
+Expected: 204 No Content; project relationship rows should also be removed.
+
+DELETE /api/v1/projects/999999
+Expected: 404 Not Found.
+
+DELETE /api/v1/developers/1
+Expected: 204 No Content after project 1 is deleted, because developer 1
+was assigned only to project 1 in the sample data.
+
+DELETE /api/v1/developers/{newDeveloperId}
+Expected: 204 No Content when the ID came from POST_developers.txt and was never assigned.
+
+DELETE /api/v1/technologies/1
+Expected: 409 Conflict even after project 1 is deleted, because technology 1
+is also assigned to project 4.
+
+DELETE /api/v1/technologies/{newTechnologyId}
+Expected: 204 No Content when the ID came from POST_technologies.txt and was never assigned.

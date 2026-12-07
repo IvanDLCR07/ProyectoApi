@@ -1,0 +1,13 @@
+{
+  "name": "Proyecto con tecnologia inexistente",
+  "description": "Debe responder 404 porque la tecnologia no existe.",
+  "status": {
+    "statusId": 2
+  },
+  "developers": [],
+  "technologies": [
+    {
+      "techId": 999999
+    }
+  ]
+}
