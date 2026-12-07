@@ -11,7 +11,6 @@ import com.example.ProyectoApi.controller.dto.TechnologiesDto;
 import com.example.ProyectoApi.persistance.model.Developer;
 import com.example.ProyectoApi.persistance.model.Project;
 import com.example.ProyectoApi.persistance.model.Technologies;
-import com.example.ProyectoApi.persistance.repository.StatusRepository;
 
 import lombok.AllArgsConstructor;
 
@@ -19,7 +18,6 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor 
 public class ProjectConverter {
 
-    private final StatusRepository statusRepository;
     private final DeveloperConverter developerConverter;
     private final TechnologiesConverter technologiesConverter;
     private final StatusConverter statusConverter;
@@ -54,11 +52,14 @@ public class ProjectConverter {
         project.setRepositoryUrl(projectDto.getRepositoryUrl());
         project.setDemoUrl(projectDto.getDemoUrl());
         project.setPicture(projectDto.getPicture());
-        if (projectDto.getStatus() != null && projectDto.getStatus().getStatusId() != null) {
-            statusRepository.findById(projectDto.getStatus().getStatusId()).ifPresent(project::setStatus);
-        } else {
-            project.setStatus(null);
-        }
+        project.setStatus(projectDto.getStatus() == null ? null : statusConverter.dtoToEntity(projectDto.getStatus()));
+        project.setDevelopers((projectDto.getDevelopers() == null ? Collections.<DeveloperDto>emptySet() : projectDto.getDevelopers()).stream()
+                .map(developerDto -> developerDto == null ? null : developerConverter.dtoToEntity(developerDto))
+                .collect(Collectors.toSet()));
+        project.setTechnologies((projectDto.getTechnologies() == null ? Collections.<TechnologiesDto>emptySet() : projectDto.getTechnologies()).stream()
+                .map(technologiesDto -> technologiesDto == null ? null : technologiesConverter.dtoToEntity(technologiesDto))
+                .collect(Collectors.toSet()));
+
         return project;
     }
 

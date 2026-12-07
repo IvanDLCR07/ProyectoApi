@@ -1,0 +1,8 @@
+{
+  "name": "Proyecto con estado sin ID",
+  "status": {
+    "statusName": "En desarrollo"
+  },
+  "developers": [],
+  "technologies": []
+}

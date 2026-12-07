@@ -1,7 +1,7 @@
 {
   "name": "Proyecto de demostracion",
   "description": "Proyecto de ejemplo para probar la API.",
-  "startDate": "2025-01-15",
+  "startDate": "2026-01-15",
   "endDate": null,
   "repositoryUrl": "https://github.com/example/demo-project",
   "demoUrl": "https://example.com/demo",
@@ -9,5 +9,15 @@
   "status": {
     "statusId": 2,
     "statusName": "En desarrollo"
-  }
+  },
+  "developers": [
+    {
+      "id": 6
+    }
+  ],
+  "technologies": [
+    {
+      "techId": 3
+    }
+  ]
 }

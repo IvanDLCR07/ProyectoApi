@@ -1,0 +1,9 @@
+{
+  "name": "Proyecto con estado inexistente",
+  "description": "Debe responder 404 porque el estado no existe.",
+  "status": {
+    "statusId": 999999
+  },
+  "developers": [],
+  "technologies": []
+}

@@ -1,0 +1,40 @@
+GUIA DE PRUEBAS PARA POSTMAN
+
+BASE URL
+http://localhost:8080
+
+PREPARACION
+1. Crear la base de datos ejecutando src/main/resources/db/db.sql.
+2. Cargar una sola vez src/main/resources/db/data.sql en una base vacia.
+3. En Postman, usar Content-Type: application/json para los cuerpos JSON.
+
+POST Y PUT DE PROYECTOS
+- POST /api/v1/projects con POST_projects.txt: 201 Created.
+- PUT /api/v1/projects/5 con PUT_projects_projectId.txt: 200 OK.
+- PUT /api/v1/projects/999999 con PUT_projects_not_found_404.txt: 404 Not Found.
+- Para comprobar las referencias, enviar cada cuerpo PROJECT_*.txt tanto a
+  POST /api/v1/projects como a PUT /api/v1/projects/5:
+  - PROJECT_invalid_status_404.txt: 404 Not Found.
+  - PROJECT_invalid_developer_404.txt: 404 Not Found.
+  - PROJECT_invalid_technology_404.txt: 404 Not Found.
+  - PROJECT_missing_status_id_400.txt: 400 Bad Request.
+  - PROJECT_missing_developer_id_400.txt: 400 Bad Request.
+  - PROJECT_missing_technology_id_400.txt: 400 Bad Request.
+
+PROGRAMADORES Y TECNOLOGIAS
+- POST /api/v1/developers con POST_developers.txt: 201 Created.
+- POST /api/v1/technologies con POST_technologies.txt: 201 Created.
+- Copiar los IDs de las respuestas para probar los DELETE sin relaciones
+  descritos en REQUESTS_without_body.txt.
+
+BORRADO DE PROYECTOS Y ASIGNACION
+- POST /api/v1/projects/1/developers/6 no lleva body; ver el archivo
+  POST_projects_assign_developer_NO_BODY.txt para los casos 200 y 404.
+- Antes de borrar project 1, DELETE developer 1 y DELETE technology 1 deben
+  responder 409 Conflict.
+- DELETE /api/v1/projects/1 debe responder 204 y quitar sus relaciones.
+- Despues de borrar project 1, DELETE developer 1 debe responder 204 porque
+  no se usa en los cuerpos de POST/PUT de este ejemplo. Technology 1 debe
+  seguir respondiendo 409 porque tambien esta asignada a project 4.
+- Los demas GET y DELETE sin body estan listados en
+  REQUESTS_without_body.txt con su respuesta esperada.
